@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeTime - Cardápio Interativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">☕</span>
+                <h1 class="logo-text">CoffeeTime</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="cart-button" id="cartButton" aria-label="Carrinho de compras">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&h=400&fit=crop" alt="CoffeeTime Hero" class="hero-image">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h2 class="hero-title">Bem-vindo ao CoffeeTime</h2>
+                <p class="hero-subtitle">Descubra nossos cafés e delícias artesanais</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Daily Suggestion -->
+        <section class="daily-suggestion" id="dailySuggestion">
+            <h3 class="suggestion-title">☀️ Sugestão do Dia</h3>
+            <div class="suggestion-content">
+                <img id="suggestionImage" src="" alt="Sugestão do dia" class="suggestion-image">
+                <div class="suggestion-info">
+                    <h4 id="suggestionName" class="suggestion-name"></h4>
+                    <p id="suggestionDesc" class="suggestion-description"></p>
+                    <div class="suggestion-footer">
+                        <span id="suggestionPrice" class="price"></span>
+                        <button class="btn-primary" id="suggestionBtn">Adicionar ao Pedido</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="filters-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Buscar produto..."
+            >
+            <div class="category-filters" id="categoryFilters"></div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="Produto" class="modal-image">
+            <div class="modal-body">
+                <h3 id="modalName" class="modal-name"></h3>
+                <p id="modalDesc" class="modal-description"></p>
+                <div id="modalIngredients" class="modal-ingredients"></div>
+                <div class="modal-footer">
+                    <span id="modalPrice" class="price"></span>
+                    <button class="btn-primary" id="modalAddBtn">Adicionar ao Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">Seu Pedido</h2>
+            <button class="cart-close" id="cartClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-empty">
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
